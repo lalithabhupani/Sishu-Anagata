@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<body style="margin:0;background:#f6fbfb;font-family:Arial,sans-serif;color:#173c42;">
+<div style="max-width:620px;margin:40px auto;background:white;border-radius:24px;padding:42px;box-shadow:0 15px 50px rgba(18,75,82,.12);">
+    <div style="font-size:28px;font-weight:700;color:#157f7a;">✦ Sishu Anagata</div>
+    <p style="margin-top:28px;color:#688083;">Care • Growth • Tomorrow</p>
+    <h1 style="font-size:32px;margin-bottom:10px;">Verify your email</h1>
+    <p style="font-size:16px;line-height:1.7;color:#536b6f;">
+        Hello {{ user.full_name }}, please verify your email address to activate your Sishu Anagata account.
+        This verification link expires in 30 minutes and can only be used once.
+    </p>
+    <a href="{{ verify_url }}" style="display:inline-block;margin:22px 0;padding:15px 24px;background:#157f7a;color:white;text-decoration:none;border-radius:12px;font-weight:bold;">
+        Verify my email
+    </a>
+    <p style="font-size:13px;color:#809295;line-height:1.6;">
+        If you did not create this account, you can ignore this email.
+    </p>
+</div>
+</body>
+</html>

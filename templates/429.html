@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Please wait | Sishu Anagata{% endblock %}
+{% block content %}
+<section class="simple-page">
+    <div class="auth-icon">⌁</div>
+    <h1>Please wait</h1>
+    <p>Too many requests were made in a short period. Please try again later.</p>
+    <a class="primary-btn" href="{{ url_for('home') }}">Back home <span>→</span></a>
+</section>
+{% endblock %}

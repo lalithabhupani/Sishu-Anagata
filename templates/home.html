@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}
+Sishu Anagata | Maternal and Fetal Healthcare System
+{% endblock %}
+
+{% block content %}
+
+<section class="minimal-landing">
+
+  <div
+    class="minimal-halo halo-one"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="minimal-halo halo-two"
+    aria-hidden="true"
+  ></div>
+
+
+  <div class="minimal-content">
+
+    <span class="minimal-kicker">
+      SISHU ANAGATA
+    </span>
+
+
+    <!-- MAIN PROJECT TITLE -->
+
+    <h1 class="project-main-title">
+      A Secure Federated Learning Based
+      <br>
+      Maternal and Fetal Healthcare System
+    </h1>
+
+
+    <!-- SUBTITLE -->
+
+    <div class="project-tagline">
+      Every little <em>heartbeat</em> matters.
+    </div>
+
+
+
+
+    <a
+      class="minimal-cta"
+      href="{{ url_for('account') if session.get('user_id') else url_for('login') }}"
+    >
+      Explore Your Journey
+      <span>→</span>
+    </a>
+
+
+    <div
+      class="minimal-line"
+      aria-hidden="true"
+    >
+      <span></span>
+    </div>
+
+  </div>
+
+
+  <div
+    class="minimal-heart"
+    aria-hidden="true"
+  >
+    ♥
+  </div>
+
+</section>
+
+{% endblock %}

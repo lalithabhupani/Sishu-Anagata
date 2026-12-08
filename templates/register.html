@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Create account | Sishu Anagata{% endblock %}
+{% block content %}
+<section class="clean-auth">
+  <div class="clean-auth-visual">
+    <div class="auth-logo-only"><img src="{{ url_for('static', filename='sishu-logo-full.png') }}" alt="Sishu Anagata"></div>
+    <div class="clean-auth-copy"><span>A QUIET SPACE FOR YOU</span><h1>Begin your<br><em>journey here.</em></h1><p>Simple, private and designed around your care journey.</p></div>
+    <div class="css-heart" aria-hidden="true">♥</div>
+  </div>
+  <div class="clean-auth-card">
+    <h2>Create Your Account</h2><p>Join Sishu Anagata and start your private space.</p>
+    <form method="POST" action="{{ url_for('register') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="full_name">Full name</label><div class="clean-input"><span>○</span><input id="full_name" name="full_name" type="text" placeholder="Enter your name" autocomplete="name" required></div>
+      <label for="email">Email address</label><div class="clean-input"><span>✉</span><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <label for="contact">Contact Number</label>
+<div class="clean-input">
+  <span>☎</span>
+  <input
+    id="contact"
+    name="contact"
+    type="tel"
+    placeholder="Enter your contact number"
+    autocomplete="tel"
+    required
+  >
+</div>
+
+<label for="address">Address</label>
+<div class="clean-input">
+  <span>⌂</span>
+  <input
+    id="address"
+    name="address"
+    type="text"
+    placeholder="Enter your address"
+    autocomplete="street-address"
+    required
+  >
+</div>
+      <label for="password">Password</label>
+<div class="clean-input">
+  <span>⌁</span>
+  <input
+    id="password"
+    name="password"
+    type="password"
+    placeholder="Create a password"
+    autocomplete="new-password"
+    required
+  >
+  <button type="button" class="show-password" data-target="password">Show</button>
+</div>
+
+<label for="confirm_password">Confirm Password</label>
+<div class="clean-input">
+  <span>⌁</span>
+  <input
+    id="confirm_password"
+    name="confirm_password"
+    type="password"
+    placeholder="Re-enter your password"
+    autocomplete="new-password"
+    required
+  >
+  <button type="button" class="show-password" data-target="confirm_password">Show</button>
+</div>
+      <label class="check-row"><input type="checkbox" name="terms" required><span>I agree to the terms and understand that this is an informational support platform.</span></label>
+      <button class="minimal-cta clean-submit" type="submit">Create account <span>→</span></button>
+    </form>
+    <div class="clean-divider">Already have an account?</div>
+    <a class="clean-create" href="{{ url_for('login') }}">Sign in</a>
+  </div>
+</section>
+{% endblock %}
+

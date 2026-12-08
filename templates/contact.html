@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Sishu Anagata{% endblock %}
+
+{% block content %}
+
+<section class="sa-info-page contact-page">
+
+  <div class="sa-contact-grid">
+
+    <!-- LEFT SIDE -->
+
+    <div class="sa-contact-copy">
+
+      <span class="sa-section-label">
+        GET IN TOUCH
+      </span>
+
+      <h1>
+        Contact Us
+      </h1>
+
+      <p>
+        We would love to hear from you.
+      </p>
+
+
+      <!-- ABOUT SISU ANAGATA -->
+
+      <div class="sa-contact-detail">
+
+        <span>◇</span>
+
+        <div>
+
+          <strong>
+            Sishu Anagata
+          </strong>
+
+          <small>
+            A maternal and fetal care platform
+            designed to provide helpful health insights.
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <!-- ENQUIRIES -->
+
+      <div class="sa-contact-detail">
+
+        <span>♡</span>
+
+        <div>
+
+          <strong>
+            Enquiries
+          </strong>
+
+          <small>
+            For questions, queries
+            or feedback.<br>
+            <b>Email: sishuanagata@gmail.com</b>
+          </small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE CONTACT FORM -->
+
+    <form
+      class="sa-contact-form"
+      method="POST"
+    >
+
+      <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+      >
+
+
+      <!-- NAME -->
+
+      <label for="contact_name">
+        Your Name
+      </label>
+
+      <input
+        id="contact_name"
+        name="name"
+        type="text"
+        placeholder="Enter your name"
+        required
+      >
+
+
+      <!-- EMAIL -->
+
+      <label for="contact_email">
+        Email ID
+      </label>
+
+      <input
+        id="contact_email"
+        name="email"
+        type="email"
+        placeholder="Enter your email address"
+        required
+      >
+
+
+      <!-- ENQUIRY -->
+
+      <label for="message">
+        Enquiry
+      </label>
+
+      <textarea
+        id="message"
+        name="message"
+        placeholder="Write your enquiry here..."
+        required
+      ></textarea>
+
+
+      <!-- BUTTON -->
+
+      <button
+        type="submit"
+        class="sa-hero-btn form-btn"
+      >
+        Send Enquiry
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+
+{% endblock %}

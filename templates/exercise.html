@@ -1,0 +1,452 @@
+{% extends "base.html" %}
+
+{% block title %}Exercise &amp; Movement | Sishu Anagata{% endblock %}
+{% block body_class %}exercise-page{% endblock %}
+
+
+{% block content %}
+
+<div class="exercise-shell">
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="exercise-hero">
+
+        <div class="exercise-hero-copy">
+
+            <p class="exercise-eyebrow">
+                GENTLE MOVEMENT
+            </p>
+
+            <h1>
+                Exercise &amp; Movement
+            </h1>
+
+            <p class="exercise-hero-description">
+                Gentle, safe and pregnancy-friendly exercise suggestions
+                tailored to your stage and needs.
+            </p>
+
+        </div>
+
+
+        <div class="exercise-hero-image-wrap">
+
+            <img
+                src="{{ url_for('static', filename='exercise-hero.png') }}"
+                alt="Pregnancy exercise illustration"
+            >
+
+        </div>
+
+
+        <div class="exercise-reminder">
+
+            <div class="reminder-icon">
+                ♡
+            </div>
+
+            <div>
+
+                <strong>
+                    A gentle reminder
+                </strong>
+
+                <p>
+                    Move in a way that feels good for you.
+                    These recommendations are for general wellness
+                    and do not replace advice from your healthcare professional.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         YOUR INFORMATION
+    ====================================================== -->
+
+    <section class="exercise-panel exercise-input-panel">
+
+        <div class="exercise-section-heading">
+
+            <div class="heading-icon">
+                ♡
+            </div>
+
+            <div>
+
+                <h2>
+                    Your Information
+                </h2>
+
+                <p>
+                    Tell us a few details to get personalized exercise recommendations.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="exercise-form-grid">
+
+
+            <!-- Gestational Week -->
+
+            <label>
+
+                <span>
+                    Gestational Week
+                </span>
+
+                <select id="gestationalWeek">
+
+                    <option value="6">6 weeks</option>
+                    <option value="7">7 weeks</option>
+                    <option value="8">8 weeks</option>
+                    <option value="9">9 weeks</option>
+                    <option value="10">10 weeks</option>
+                    <option value="11">11 weeks</option>
+
+                    <option value="12" selected>
+                        12 weeks
+                    </option>
+
+                    <option value="13">13 weeks</option>
+                    <option value="14">14 weeks</option>
+                    <option value="15">15 weeks</option>
+                    <option value="16">16 weeks</option>
+                    <option value="17">17 weeks</option>
+                    <option value="18">18 weeks</option>
+                    <option value="19">19 weeks</option>
+                    <option value="20">20 weeks</option>
+                    <option value="21">21 weeks</option>
+                    <option value="22">22 weeks</option>
+                    <option value="23">23 weeks</option>
+                    <option value="24">24 weeks</option>
+                    <option value="25">25 weeks</option>
+                    <option value="26">26 weeks</option>
+                    <option value="27">27 weeks</option>
+                    <option value="28">28 weeks</option>
+                    <option value="29">29 weeks</option>
+                    <option value="30">30 weeks</option>
+                    <option value="31">31 weeks</option>
+                    <option value="32">32 weeks</option>
+                    <option value="33">33 weeks</option>
+                    <option value="34">34 weeks</option>
+                    <option value="35">35 weeks</option>
+                    <option value="36">36 weeks</option>
+                    <option value="37">37 weeks</option>
+                    <option value="38">38 weeks</option>
+                    <option value="39">39 weeks</option>
+                    <option value="40">40 weeks</option>
+
+                </select>
+
+            </label>
+
+
+            <!-- Trimester -->
+
+            <label>
+
+                <span>
+                    Trimester
+                </span>
+
+                <select id="trimester">
+
+                    <option value="first">
+                        First Trimester (1–13 weeks)
+                    </option>
+
+                    <option value="second">
+                        Second Trimester (14–27 weeks)
+                    </option>
+
+                    <option value="third">
+                        Third Trimester (28–40 weeks)
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <!-- Activity -->
+
+            <label>
+
+                <span>
+                    Activity Level
+                </span>
+
+                <select id="activityLevel">
+
+                    <option value="beginner">
+                        Beginner
+                    </option>
+
+                    <option value="moderate">
+                        Moderate
+                    </option>
+
+                    <option value="active">
+                        Already active
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <!-- Preference -->
+
+            <label>
+
+                <span>
+                    Exercise Preference
+                </span>
+
+                <select id="exercisePreference">
+
+                    <option value="all">
+                        Show all
+                    </option>
+
+                    <option value="walking">
+                        Walking
+                    </option>
+
+                    <option value="stretching">
+                        Gentle Stretching
+                    </option>
+
+                    <option value="pelvic">
+                        Pelvic Floor
+                    </option>
+
+                    <option value="yoga">
+                        Prenatal Yoga
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <!-- Button -->
+
+            <div class="exercise-button-area">
+
+                <button
+                    class="exercise-primary-btn"
+                    id="recommendButton"
+                    type="button"
+                >
+
+                    <span class="button-icon">
+                        ♧
+                    </span>
+
+                    Get Recommendations
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <span
+            id="recommendationStatus"
+            class="exercise-status"
+            aria-live="polite"
+        ></span>
+
+    </section>
+
+
+    <!-- =====================================================
+         RECOMMENDED ROUTINE
+    ====================================================== -->
+
+    <section class="exercise-panel routine-panel">
+
+        <div class="exercise-section-heading">
+
+            <div class="heading-icon">
+                ♥
+            </div>
+
+            <div>
+
+                <h2>
+                    Your Recommended Routine
+                </h2>
+
+                <p id="routineDescription">
+                    Here are some safe and beneficial exercises for your
+                    current stage. Each activity includes simple instructions
+                    and images to guide you.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Cards generated by JavaScript -->
+
+        <div
+            class="exercise-cards"
+            id="exerciseCards"
+        ></div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SAFETY
+    ====================================================== -->
+
+    <section class="exercise-safety">
+
+        <div class="safety-icon">
+            ♡
+        </div>
+
+
+        <div class="safety-content">
+
+            <h2>
+                Important Safety Guidelines
+            </h2>
+
+            <ul>
+
+                <li>
+                    These exercises are general wellness suggestions
+                    and may not be suitable for everyone.
+                </li>
+
+                <li>
+                    Avoid high-intensity workouts and exercises
+                    with risk of falling or abdominal pressure.
+                </li>
+
+                <li>
+                    Stop exercising and consult your healthcare professional
+                    if you experience pain, bleeding, dizziness or any discomfort.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="doctor-note">
+
+            <div class="doctor-icon">
+                ♡
+            </div>
+
+            <div>
+
+                <strong>
+                    When to Contact Your Doctor
+                </strong>
+
+                <p>
+                    Always consult your healthcare professional before
+                    starting a new exercise routine, especially if you have
+                    any medical conditions or complications.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         STEP MODAL
+    ====================================================== -->
+
+    <div
+        class="exercise-modal"
+        id="exerciseModal"
+        hidden
+    >
+
+        <div
+            class="exercise-modal-backdrop"
+            data-close-modal
+        ></div>
+
+
+        <div
+            class="exercise-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+        >
+
+            <button
+                class="exercise-modal-close"
+                id="closeModal"
+                type="button"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+            <p class="exercise-eyebrow">
+                STEP-BY-STEP GUIDANCE
+            </p>
+
+
+            <h2 id="modalTitle">
+                Exercise
+            </h2>
+
+
+            <p id="modalIntro"></p>
+
+
+            <div
+                id="modalSteps"
+                class="modal-steps"
+            ></div>
+
+
+            <div
+                class="modal-caution"
+                id="modalCaution"
+            ></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', filename='exercise.js') }}?v=20"
+    defer
+></script>
+
+{% endblock %}

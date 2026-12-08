@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="csrf-token"
+        content="{{ csrf_token() }}"
+    >
+
+    <meta
+        name="description"
+        content="Sishu Anagata — a maternal and fetal care project."
+    >
+
+    <title>
+        {% block title %}Sishu Anagata{% endblock %}
+    </title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =================================================
+         MAIN WEBSITE CSS
+    ================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+
+    <!-- =================================================
+         MOOD CSS
+    ================================================== -->
+
+    {% if request.endpoint == 'mood' %}
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='mood.css', v='2') }}"
+    >
+
+    {% endif %}
+
+
+    <!-- =================================================
+         CRAVINGS CSS
+    ================================================== -->
+
+    {% if request.endpoint == 'cravings' %}
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='cravings.css', v='4') }}"
+    >
+
+    {% endif %}
+
+
+    <!-- =================================================
+         EXERCISE CSS
+         
+         Loaded directly so the Exercise page always
+         receives its own stylesheet.
+    ================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='exercise.css', v='3') }}"
+    >
+    <!-- =================================================
+     ULTRASOUND CSS
+================================================== -->
+    {% if request.endpoint == 'ultrasound' %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='ultrasound.css',
+        v='4'
+    ) }}"
+>
+
+{% endif %}
+</head>
+
+
+<body class="sa-body {% block body_class %}{% endblock %}">
+
+
+<!-- =====================================================
+     COMMON HEADER
+====================================================== -->
+
+<header class="sa-header">
+
+
+    <!-- LOGO -->
+
+    <a
+        class="sa-brand"
+        href="{{ url_for('account') if session.get('user_id') else url_for('home') }}"
+        aria-label="Sishu Anagata Home"
+    >
+
+        <img
+            src="{{ url_for('static', filename='sishu-logo-full.png') }}"
+            alt="Sishu Anagata logo"
+            class="sa-brand-logo"
+        >
+
+    </a>
+
+
+    <!-- MAIN NAVIGATION -->
+
+    <nav
+        class="sa-nav"
+        aria-label="Main navigation"
+    >
+
+        <a
+            class="{{ 'active' if request.endpoint in ['home','account'] else '' }}"
+            href="{{ url_for('account') if session.get('user_id') else url_for('home') }}"
+        >
+            {{ 'Dashboard' if session.get('user_id') else 'Home' }}
+        </a>
+
+
+        <a
+            class="{{ 'active' if request.endpoint == 'about' else '' }}"
+            href="{{ url_for('about') }}"
+        >
+            About
+        </a>
+
+
+        <a
+            class="{{ 'active' if request.endpoint == 'demo' else '' }}"
+            href="{{ url_for('demo') }}"
+        >
+            Demo
+        </a>
+
+
+        <a
+            class="{{ 'active' if request.endpoint == 'contact' else '' }}"
+            href="{{ url_for('contact') }}"
+        >
+            Contact Us
+        </a>
+
+    </nav>
+
+
+    <!-- =================================================
+         HAMBURGER MENU
+    ================================================== -->
+
+    <div class="profile-menu-wrap">
+
+
+        <button
+            class="profile-button hamburger-button"
+            id="profileButton"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-label="Open menu"
+        >
+
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+
+        </button>
+
+
+        <div
+            class="profile-dropdown sa-dropdown"
+            id="profileDropdown"
+        >
+
+
+            <!-- HOME -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('account') if session.get('user_id') else url_for('home') }}"
+            >
+
+                <span class="menu-icon">
+                    ⌂
+                </span>
+
+                <span>
+
+                    <strong>
+                        {{ 'Dashboard' if session.get('user_id') else 'Home' }}
+                    </strong>
+
+                    <small>
+                        {{ 'Access your care modules' if session.get('user_id') else 'Return to the home page' }}
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <!-- ABOUT -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('about') }}"
+            >
+
+                <span class="menu-icon">
+                    i
+                </span>
+
+                <span>
+
+                    <strong>
+                        About
+                    </strong>
+
+                    <small>
+                        Know about Sishu Anagata
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <!-- DEMO -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('demo') }}"
+            >
+
+                <span class="menu-icon">
+                    ▶
+                </span>
+
+                <span>
+
+                    <strong>
+                        Demo
+                    </strong>
+
+                    <small>
+                        See how it works
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <!-- CONTACT -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('contact') }}"
+            >
+
+                <span class="menu-icon">
+                    ✉
+                </span>
+
+                <span>
+
+                    <strong>
+                        Contact Us
+                    </strong>
+
+                    <small>
+                        Reach our project team
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            {% if session.get('user_id') %}
+
+
+            <div class="menu-divider"></div>
+
+
+            <!-- CARE & INSIGHTS -->
+
+            <!-- =====================================================
+                 CARE & INSIGHTS
+                 THIS NOW OPENS OUR OWN FLASK OCR + ML SYSTEM
+                 INSTEAD OF THE OLD GRADIO APP.
+                 ===================================================== -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('care_insights') }}"
+            >
+                <span class="menu-icon">⌁</span>
+
+                <span>
+                    <strong>Care &amp; Insights</strong>
+                    <small>Analyze your medical report</small>
+                </span>
+            </a>
+
+
+
+
+            <!-- CRAVINGS & NUTRITION -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('cravings') }}"
+            >
+
+                <span class="menu-icon">
+                    ♡
+                </span>
+
+                <span>
+
+                    <strong>
+                        Cravings &amp; Nutrition
+                    </strong>
+
+                    <small>
+                        Explore craving-friendly choices
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <!-- MOOD & WELLNESS -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('mood') }}"
+            >
+
+                <span class="menu-icon">
+                    ☾
+                </span>
+
+                <span>
+
+                    <strong>
+                        Mood &amp; Wellness
+                    </strong>
+
+                    <small>
+                        Support your emotional well-being
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <!-- EXERCISE & MOVEMENT -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('exercise') }}"
+            >
+
+                <span class="menu-icon">
+                    ♧
+                </span>
+
+                <span>
+
+                    <strong>
+                        Exercise &amp; Movement
+                    </strong>
+
+                    <small>
+                        Explore gentle movement ideas
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <!-- ULTRASOUND INSIGHTS -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('ultrasound') }}"
+                
+            >
+
+                <span class="menu-icon">
+                    ⌁
+                </span>
+
+                <span>
+
+                    <strong>
+                        Ultrasound Insights
+                    </strong>
+
+                    <small>
+                        Explore ultrasound insights
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <!-- MY PROFILE -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('profile') }}"
+            >
+
+                <span class="menu-icon">
+                    ♙
+                </span>
+
+                <span>
+
+                    <strong>
+                        My Profile
+                    </strong>
+
+                    <small>
+                        View account details
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <div class="menu-divider"></div>
+
+
+            <!-- USER -->
+
+            <a
+                class="dropdown-user"
+                href="{{ url_for('account') }}"
+            >
+
+                <span class="profile-avatar small">
+                    ♡
+                </span>
+
+                <div>
+
+                    <strong>
+                        Your space
+                    </strong>
+
+                    <span>
+                        Return to home
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- LOGOUT -->
+
+            <form
+                method="POST"
+                action="{{ url_for('logout') }}"
+                class="logout-form"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+
+                <button
+                    type="submit"
+                    class="logout-button"
+                >
+
+                    <span class="menu-icon">
+                        ↪
+                    </span>
+
+                    <span>
+                        Log out securely
+                    </span>
+
+                </button>
+
+            </form>
+
+
+            {% else %}
+
+
+            <div class="menu-divider"></div>
+
+
+            <!-- SIGN IN -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('login') }}"
+            >
+
+                <span class="menu-icon">
+                    →
+                </span>
+
+                <span>
+
+                    <strong>
+                        Sign in
+                    </strong>
+
+                    <small>
+                        Access your private space
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <!-- CREATE ACCOUNT -->
+
+            <a
+                class="menu-item"
+                href="{{ url_for('register') }}"
+            >
+
+                <span class="menu-icon">
+                    ＋
+                </span>
+
+                <span>
+
+                    <strong>
+                        Create account
+                    </strong>
+
+                    <small>
+                        Join Sishu Anagata
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     FLASH MESSAGES
+====================================================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+<div
+    class="flash-stack"
+    role="status"
+>
+
+    {% for category, message in messages %}
+
+    <div class="flash {{ category }}">
+
+        <span aria-hidden="true">
+
+            {{
+                '✓'
+                if category == 'success'
+                else ('i' if category == 'info' else '!')
+            }}
+
+        </span>
+
+        <p>
+            {{ message }}
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endwith %}
+
+
+<!-- =====================================================
+     PAGE CONTENT
+====================================================== -->
+
+<main>
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer class="sa-footer">
+
+    <span>
+        Sishu Anagata
+    </span>
+
+    <span>
+        Private • Secure
+    </span>
+
+</footer>
+
+
+<!-- =====================================================
+     COMMON MENU JAVASCRIPT
+====================================================== -->
+
+<script
+    src="{{ url_for('static', filename='menu.js', v='5') }}"
+></script>
+
+
+<!-- =====================================================
+     PAGE-SPECIFIC JAVASCRIPT
+====================================================== -->
+
+{% block scripts %}
+{% endblock %}
+
+
+</body>
+
+</html>

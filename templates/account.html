@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Sishu Anagata{% endblock %}
+{% block content %}
+<section class="real-home dashboard-home">
+  <div class="real-home-glow" aria-hidden="true"></div>
+
+  <!-- WELCOME HEADER -->
+  <div class="dashboard-hero">
+    <span class="minimal-kicker">MATERNAL &amp; FETAL HEALTH MONITORING</span>
+    <h1>Welcome, <em>{{ user.full_name.split()[0] }}</em>.</h1>
+    <p class="real-home-lead">Your personal maternal and fetal health dashboard, designed to provide evidence-informed guidance and secure record management.</p>
+    <div class="real-home-rule" aria-hidden="true"><span></span></div>
+    <div class="real-home-note">
+      <span>PRIVATE ENCRYPTED STORAGE</span><i></i><span>EVIDENCE-INFORMED</span><i></i><span>DECISION SUPPORT</span>
+    </div>
+  </div>
+
+  <!-- DASHBOARD MODULES CONTAINER -->
+  <div class="dashboard-container">
+    <!-- CLINICAL NOTICE -->
+    <div class="dashboard-disclaimer-banner">
+      <div class="disclaimer-badge">Clinical Notice</div>
+      <p>Sishu Anagata provides supportive screening and educational guidance. It is not a diagnostic medical device and does not replace the clinical judgment, care, or advice of your qualified healthcare provider.</p>
+    </div>
+
+    <div class="dashboard-header-row">
+      <div>
+        <span class="dashboard-kicker">AVAILABLE MODULES</span>
+        <h2 class="dashboard-title">Maternal &amp; Fetal Care Modules</h2>
+      </div>
+      <p class="dashboard-subtitle">Select a tool to access report screening, scan observations, nutrition guidance, or your encrypted records.</p>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- 1. Care & Insights -->
+      <a class="dashboard-card" href="{{ url_for('care_insights') }}">
+        <div class="dashboard-card-top">
+          <span class="dashboard-icon">⌁</span>
+          <span class="dashboard-badge">Report Screening</span>
+        </div>
+        <h3>Care &amp; Insights</h3>
+        <p>Extract clinical values from prenatal lab reports using OCR and evaluate indicators using a federated screening model.</p>
+        <div class="dashboard-action">
+          <span>Review &amp; Screen Report</span>
+          <span class="dashboard-arrow">&rarr;</span>
+        </div>
+      </a>
+
+      <!-- 2. Ultrasound Insights -->
+      <a class="dashboard-card" href="{{ url_for('ultrasound') }}">
+        <div class="dashboard-card-top">
+          <span class="dashboard-icon">◎</span>
+          <span class="dashboard-badge">Image Analysis</span>
+        </div>
+        <h3>Ultrasound Insights</h3>
+        <p>Inspect visible anatomical features in ultrasound images using a vision model, and consult a fetal sonography glossary.</p>
+        <div class="dashboard-action">
+          <span>Inspect Ultrasound Image</span>
+          <span class="dashboard-arrow">&rarr;</span>
+        </div>
+      </a>
+
+      <!-- 3. Cravings & Nutrition -->
+      <a class="dashboard-card" href="{{ url_for('cravings') }}">
+        <div class="dashboard-card-top">
+          <span class="dashboard-icon">♡</span>
+          <span class="dashboard-badge">Dietary Guidance</span>
+        </div>
+        <h3>Cravings &amp; Nutrition</h3>
+        <p>Explore practical craving alternatives, trimester-appropriate nutritional priorities, and balanced meal suggestions.</p>
+        <div class="dashboard-action">
+          <span>View Nutrition Guidance</span>
+          <span class="dashboard-arrow">&rarr;</span>
+        </div>
+      </a>
+
+      <!-- 4. Mood & Wellness -->
+      <a class="dashboard-card" href="{{ url_for('mood') }}">
+        <div class="dashboard-card-top">
+          <span class="dashboard-icon">☾</span>
+          <span class="dashboard-badge">Emotional Wellbeing</span>
+        </div>
+        <h3>Mood &amp; Wellness</h3>
+        <p>Track daily emotional wellbeing, record reflections in your private journal, and practice gentle mindful breathing resets.</p>
+        <div class="dashboard-action">
+          <span>Check In Today</span>
+          <span class="dashboard-arrow">&rarr;</span>
+        </div>
+      </a>
+
+      <!-- 5. Exercise & Movement -->
+      <a class="dashboard-card" href="{{ url_for('exercise') }}">
+        <div class="dashboard-card-top">
+          <span class="dashboard-icon">♧</span>
+          <span class="dashboard-badge">Physical Activity</span>
+        </div>
+        <h3>Exercise &amp; Movement</h3>
+        <p>Explore gentle, stage-specific movement recommendations and review critical pregnancy exercise safety precautions.</p>
+        <div class="dashboard-action">
+          <span>Explore Safe Movement</span>
+          <span class="dashboard-arrow">&rarr;</span>
+        </div>
+      </a>
+
+      <!-- 6. My Health Records -->
+      <a class="dashboard-card" href="{{ url_for('profile') }}">
+        <div class="dashboard-card-top">
+          <span class="dashboard-icon">🔐</span>
+          <span class="dashboard-badge">Encrypted Storage</span>
+        </div>
+        <h3>My Health Records</h3>
+        <p>View, manage, and download your Fernet-encrypted prenatal reports and ultrasound scans, and update account details.</p>
+        <div class="dashboard-action">
+          <span>Access Health Records</span>
+          <span class="dashboard-arrow">&rarr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

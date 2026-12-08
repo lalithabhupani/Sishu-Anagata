@@ -1,0 +1,1343 @@
+/* =========================================================
+   SISHU ANAGATA
+   EXERCISE & MOVEMENT
+========================================================= */
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.exercise-page {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 75% 0%,
+            rgba(108, 94, 170, 0.35),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #111633 0%,
+            #202654 55%,
+            #11162f 100%
+        );
+
+    color: #171b43;
+}
+
+
+.exercise-shell {
+
+    width: calc(100% - 70px);
+
+    max-width: 1280px;
+
+    margin: 0 auto;
+
+    padding: 18px 0 50px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.exercise-hero {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(330px, 0.8fr);
+
+    min-height: 185px;
+
+    margin-bottom: 0;
+
+    overflow: hidden;
+
+    border-radius: 0 0 24px 24px;
+}
+
+
+.exercise-hero-copy {
+
+    padding:
+        8px
+        25px
+        25px;
+}
+
+
+.exercise-eyebrow {
+
+    margin:
+        0 0 8px;
+
+    color: #f0a392;
+
+    font-size: 0.72rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.16em;
+
+    text-transform: uppercase;
+}
+
+
+.exercise-hero-copy h1 {
+
+    margin:
+        0 0 12px;
+
+    color: #fffaf5;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(2.4rem, 4vw, 3.5rem);
+
+    line-height: 1.05;
+}
+
+
+.exercise-hero-description {
+
+    max-width: 600px;
+
+    margin: 0;
+
+    color: #f3f0f5;
+
+    font-size: 1rem;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   HERO IMAGE
+========================================================= */
+
+.exercise-hero-image-wrap {
+
+    position: relative;
+
+    height: 185px;
+
+    overflow: hidden;
+}
+
+
+.exercise-hero-image-wrap img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center bottom;
+}
+
+
+/* =========================================================
+   REMINDER
+========================================================= */
+
+.exercise-reminder {
+
+    position: absolute;
+
+    top: 28px;
+
+    right: 20px;
+
+    width: 310px;
+
+    min-height: 105px;
+
+    display: flex;
+
+    gap: 14px;
+
+    padding:
+        17px
+        18px;
+
+    border-radius: 17px;
+
+    background:
+        rgba(255, 240, 237, 0.97);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.18);
+
+    color: #17204a;
+}
+
+
+.reminder-icon {
+
+    flex: 0 0 auto;
+
+    color: #ef8e81;
+
+    font-size: 1.6rem;
+}
+
+
+.exercise-reminder strong {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 0.95rem;
+}
+
+
+.exercise-reminder p {
+
+    margin: 0;
+
+    font-size: 0.77rem;
+
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   PANELS
+========================================================= */
+
+.exercise-panel {
+
+    margin-bottom: 14px;
+
+    padding:
+        20px
+        22px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.35);
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 250, 247, 0.97);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.exercise-section-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 17px;
+}
+
+
+.heading-icon {
+
+    flex: 0 0 auto;
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffe0dc,
+            #f7c6bd
+        );
+
+    color: #ed8d82;
+
+    font-size: 1.35rem;
+}
+
+
+.exercise-section-heading h2 {
+
+    margin:
+        0 3px;
+
+    color: #11194a;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 1.65rem;
+}
+
+
+.exercise-section-heading p {
+
+    margin: 0;
+
+    color: #4b4c78;
+
+    font-size: 0.9rem;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.exercise-form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr
+        1fr
+        1fr
+        1.15fr;
+
+    gap: 15px;
+
+    align-items: end;
+}
+
+
+.exercise-form-grid label {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.exercise-form-grid label span {
+
+    color: #101849;
+
+    font-size: 0.82rem;
+
+    font-weight: 700;
+}
+
+
+.exercise-form-grid select {
+
+    width: 100%;
+
+    height: 45px;
+
+    padding:
+        0 13px;
+
+    border:
+        1px solid
+        #ddd7e7;
+
+    border-radius: 10px;
+
+    background: #fffdfc;
+
+    color: #151a4b;
+
+    font-size: 0.84rem;
+
+    outline: none;
+}
+
+
+.exercise-form-grid select:focus {
+
+    border-color: #ed9b8e;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(237, 155, 142, 0.14);
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.exercise-button-area {
+
+    display: flex;
+
+    align-items: end;
+}
+
+
+.exercise-primary-btn {
+
+    width: 100%;
+
+    height: 47px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ee9487,
+            #f29e90
+        );
+
+    color: white;
+
+    font-size: 0.9rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 18px
+        rgba(235, 142, 128, 0.22);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.exercise-primary-btn:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 12px 24px
+        rgba(235, 142, 128, 0.30);
+}
+
+
+.button-icon {
+
+    margin-right: 8px;
+
+    font-size: 1.05rem;
+}
+
+
+.exercise-status {
+
+    display: block;
+
+    min-height: 16px;
+
+    margin-top: 7px;
+
+    color: #55966b;
+
+    font-size: 0.76rem;
+}
+
+
+/* =========================================================
+   ROUTINE
+========================================================= */
+
+.routine-panel {
+
+    padding-bottom: 18px;
+}
+
+
+/* =========================================================
+   FOUR EXERCISE CARDS
+========================================================= */
+
+.exercise-cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.exercise-card {
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        #eee1e1;
+
+    border-radius: 16px;
+
+    background:
+        #fffafa;
+
+    box-shadow:
+        0 7px 20px
+        rgba(39, 28, 58, 0.07);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.exercise-card:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 12px 28px
+        rgba(39, 28, 58, 0.13);
+}
+
+
+/* =========================================================
+   CARD IMAGE
+   THIS IS THE VERSION THAT WORKED
+========================================================= */
+
+.exercise-image-wrap {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 155px;
+
+    overflow: hidden;
+
+    background-color: #f9e9e5;
+
+    background-repeat: no-repeat;
+
+    background-position: center;
+
+    background-size: cover;
+}
+
+
+/* Walking */
+
+.exercise-image-walking {
+
+    background-image:
+        url("/static/exercise-walking.png");
+}
+
+
+/* Gentle Stretching */
+
+.exercise-image-stretching {
+
+    background-image:
+        url("/static/exercise-stretching.png");
+}
+
+
+/* Pelvic Floor */
+
+.exercise-image-pelvic {
+
+    background-image:
+        url("/static/exercise-pelvic-floor.png");
+}
+
+
+/* Prenatal Yoga */
+
+.exercise-image-yoga {
+
+    background-image:
+        url("/static/exercise-prenatal-yoga.png");
+}
+
+
+/* No overlays */
+
+.exercise-image-wrap::before,
+.exercise-image-wrap::after {
+
+    display: none !important;
+
+    content: none !important;
+}
+
+
+/* =========================================================
+   DURATION
+========================================================= */
+
+.duration-pill {
+
+    position: absolute;
+
+    top: 10px;
+
+    right: 10px;
+
+    z-index: 10;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding:
+        7px
+        10px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(255, 221, 216, 0.95);
+
+    color: #22204d;
+
+    font-size: 0.68rem;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 5px 12px
+        rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   CARD BODY
+========================================================= */
+
+.exercise-card-body {
+
+    padding:
+        10px
+        12px
+        13px;
+}
+
+
+.exercise-card-body h3 {
+
+    margin:
+        0 0 5px;
+
+    color: #11194b;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 1.13rem;
+
+    line-height: 1.2;
+}
+
+
+.exercise-description {
+
+    min-height: 50px;
+
+    margin:
+        0 0 7px;
+
+    color: #494772;
+
+    font-size: 0.77rem;
+
+    line-height: 1.42;
+}
+
+
+/* =========================================================
+   BULLETS
+========================================================= */
+
+.exercise-bullets {
+
+    margin:
+        6px 0 10px;
+
+    padding: 0;
+
+    list-style: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff4f1,
+            #fff8f6
+        );
+}
+
+
+.exercise-bullets li {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 7px;
+
+    padding:
+        3px 8px;
+
+    color: #4c4970;
+
+    font-size: 0.72rem;
+
+    line-height: 1.3;
+}
+
+
+.bullet-check {
+
+    flex: 0 0 auto;
+
+    width: 17px;
+
+    height: 17px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ef9587;
+
+    color: white;
+
+    font-size: 0.62rem;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   VIEW STEPS
+========================================================= */
+
+.exercise-step-btn {
+
+    width: 100%;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    border:
+        1px solid
+        #f0b2aa;
+
+    border-radius: 11px;
+
+    background:
+        #ffd9d4;
+
+    color: #17184b;
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.exercise-step-btn:hover {
+
+    background:
+        #ffc9c2;
+
+    transform:
+        translateY(-1px);
+}
+
+
+.exercise-step-btn span {
+
+    font-size: 1.1rem;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
+   SAFETY
+========================================================= */
+
+.exercise-safety {
+
+    display: grid;
+
+    grid-template-columns:
+        70px
+        minmax(0, 1.5fr)
+        minmax(300px, 0.75fr);
+
+    gap: 18px;
+
+    align-items: center;
+
+    padding:
+        14px 20px;
+
+    border:
+        1px solid
+        rgba(150, 107, 194, 0.22);
+
+    border-radius: 19px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 247, 251, 0.98),
+            rgba(245, 237, 255, 0.98)
+        );
+}
+
+
+.safety-icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e7d7ff,
+            #f1e5ff
+        );
+
+    color: #8c5bc4;
+
+    font-size: 1.5rem;
+}
+
+
+.safety-content h2 {
+
+    margin:
+        0 0 5px;
+
+    color: #15184b;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 1.25rem;
+}
+
+
+.safety-content ul {
+
+    margin: 0;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+
+.safety-content li {
+
+    position: relative;
+
+    margin:
+        3px 0;
+
+    padding-left: 19px;
+
+    color: #514d71;
+
+    font-size: 0.71rem;
+
+    line-height: 1.4;
+}
+
+
+.safety-content li::before {
+
+    content: "✓";
+
+    position: absolute;
+
+    left: 0;
+
+    color: #ef8f82;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   DOCTOR NOTE
+========================================================= */
+
+.doctor-note {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding:
+        12px 14px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(232, 220, 255, 0.55);
+}
+
+
+.doctor-icon {
+
+    flex: 0 0 auto;
+
+    width: 42px;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        #faf5ff;
+
+    color: #8a5fc1;
+
+    font-size: 1.25rem;
+}
+
+
+.doctor-note strong {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #4f2b91;
+
+    font-size: 0.76rem;
+}
+
+
+.doctor-note p {
+
+    margin: 0;
+
+    color: #62577d;
+
+    font-size: 0.66rem;
+
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.exercise-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+}
+
+
+.exercise-modal[hidden] {
+
+    display: none !important;
+}
+
+
+.exercise-modal-backdrop {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        rgba(7, 10, 27, 0.78);
+
+    backdrop-filter:
+        blur(7px);
+}
+
+
+.exercise-modal-card {
+
+    position: relative;
+
+    z-index: 2;
+
+    width:
+        min(600px, 100%);
+
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    padding: 32px;
+
+    border-radius: 22px;
+
+    background:
+        #191d3b;
+
+    color: white;
+
+    box-shadow:
+        0 30px 80px
+        rgba(0, 0, 0, 0.45);
+}
+
+
+.exercise-modal-card h2 {
+
+    margin:
+        0 10px 10px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 2rem;
+}
+
+
+.exercise-modal-card > p {
+
+    color: #c9cce0;
+
+    line-height: 1.6;
+}
+
+
+.exercise-modal-close {
+
+    position: absolute;
+
+    top: 14px;
+
+    right: 16px;
+
+    width: 36px;
+
+    height: 36px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    font-size: 1.5rem;
+
+    cursor: pointer;
+}
+
+
+.modal-steps {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.modal-step {
+
+    display: flex;
+
+    gap: 12px;
+
+    padding: 13px;
+
+    border-radius: 13px;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+}
+
+
+.modal-step span {
+
+    flex: 0 0 auto;
+
+    width: 28px;
+
+    height: 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #efa08f;
+
+    color: #231c36;
+
+    font-weight: 800;
+}
+
+
+.modal-step p {
+
+    margin: 3px 0;
+
+    color: #d7d9e5;
+
+    line-height: 1.55;
+}
+
+
+.modal-caution {
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    border-radius: 13px;
+
+    background:
+        rgba(239, 160, 143, 0.10);
+
+    color: #e4c7c0;
+
+    line-height: 1.6;
+}
+
+
+body.modal-open {
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .exercise-shell {
+
+        width:
+            calc(100% - 40px);
+
+    }
+
+
+    .exercise-cards {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .exercise-form-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .exercise-button-area {
+
+        grid-column:
+            1 / -1;
+
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .exercise-shell {
+
+        width: 92%;
+
+    }
+
+
+    .exercise-hero {
+
+        display: block;
+
+    }
+
+
+    .exercise-hero-copy {
+
+        padding:
+            25px
+            5px;
+
+    }
+
+
+    .exercise-hero-image-wrap {
+
+        height: 210px;
+
+    }
+
+
+    .exercise-reminder {
+
+        position: relative;
+
+        top: auto;
+
+        right: auto;
+
+        width: auto;
+
+        margin:
+            0 5px 18px;
+
+    }
+
+
+    .exercise-form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .exercise-button-area {
+
+        grid-column: auto;
+
+    }
+
+
+    .exercise-cards {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .exercise-safety {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

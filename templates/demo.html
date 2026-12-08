@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Demo | Sishu Anagata{% endblock %}
+{% block content %}
+<section class="clean-info-page"><div class="clean-info-card clean-demo-card">
+<h1>See how<br><em>Sishu Anagata works.</em></h1><div class="demo-video-wrap">
+  <video class="demo-video" controls playsinline preload="metadata" poster="{{ url_for('static', filename='sishu-logo-full.png') }}">
+    <source src="{{ url_for('static', filename='demo-sample.mp4') }}" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+  <p class="demo-video-note"></p>
+</div>
+{% if config.get('DEMO_VIDEO_URL') %}<a class="minimal-cta" href="{{ config.get('DEMO_VIDEO_URL') }}" target="_blank" rel="noopener noreferrer">Watch Full Video ↗</a>{% endif %}
+</div></section>
+{% endblock %}

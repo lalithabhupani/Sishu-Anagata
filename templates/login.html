@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign in | Sishu Anagata{% endblock %}
+{% block content %}
+<section class="clean-auth">
+  <div class="clean-auth-visual">
+    <div class="auth-logo-only"><img src="{{ url_for('static', filename='sishu-logo-full.png') }}" alt="Sishu Anagata"></div>
+    <div class="clean-auth-copy"><span>EVERY LITTLE HEARTBEAT</span><h1>Care begins<br><em>with understanding.</em></h1><p>A private space designed to keep your journey simple.</p></div>
+    <div class="css-heart" aria-hidden="true">♥</div>
+  </div>
+  <div class="clean-auth-card">
+    <h2>Welcome Back</h2><p>Sign in to continue your journey.</p>
+    <form method="POST" action="{{ url_for('login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="email">Email address</label><div class="clean-input"><span>✉</span><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <label for="password">Password</label><div class="clean-input"><span>⌁</span><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="show-password" data-target="password">Show</button></div>
+      <button class="minimal-cta clean-submit" type="submit">Login securely <span>→</span></button>
+    </form>
+    <div class="clean-divider">New here?</div>
+    <a class="clean-create" href="{{ url_for('register') }}">Create a new account</a>
+  </div>
+</section>
+{% endblock %}
+

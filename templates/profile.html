@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% block title %}My Profile | Sishu Anagata{% endblock %}
+
+{% block content %}
+<section class="sa-profile-page sa-profile-v2">
+
+  <div class="sa-profile-hero">
+
+    <div class="profile-hero-top">
+
+      <div class="large-avatar" aria-hidden="true">
+        {{ user.full_name[0]|upper }}
+      </div>
+
+      <div>
+        <span class="sa-section-label">MY PROFILE</span>
+        <h1>{{ user.full_name }}</h1>
+        <p class="profile-email">{{ user.email }}</p>
+      </div>
+
+    </div>
+
+    <div class="sa-profile-status">
+      <span class="status-check">✓</span>
+
+      <div>
+        <strong>Email verified</strong>
+        <small>Your account is protected by Sishu Anagata authentication.</small>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="profile-grid">
+
+    <!-- ACCOUNT INFORMATION -->
+    <section class="sa-profile-details profile-card">
+
+      <div class="profile-card-heading">
+
+        <span class="profile-card-icon">◈</span>
+
+        <div>
+          <h2>Account information</h2>
+          <p>Your registered account details.</p>
+        </div>
+
+      </div>
+
+
+      <div class="profile-row">
+        <span>Full name</span>
+        <strong>{{ user.full_name }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Email address</span>
+        <strong>{{ user.email }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Contact number</span>
+        <strong>{{ user.contact }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Address</span>
+        <strong>{{ user.address }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Account status</span>
+        <strong class="verified-text">Verified</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Member since</span>
+        <strong>{{ user.created_at.strftime('%d %B %Y') }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Account type</span>
+        <strong>Personal account</strong>
+      </div>
+
+    </section>
+
+<section class="profile-card health-history-card">
+
+  <div class="profile-card-heading">
+    <span class="profile-card-icon">▣</span>
+
+    <div>
+      <h2>My Health Records</h2>
+      <p>Your pregnancy reports, ultrasound images, and previous assessments — securely stored in one place.</p>
+    </div>
+  </div>
+
+
+  <div class="health-records-list">
+
+    <h3>Previous Records</h3>
+
+    {% if user.health_records %}
+
+      {% for record in user.health_records|sort(attribute='uploaded_at', reverse=true) %}
+
+        <div class="health-record-item">
+
+          <div class="health-record-info">
+
+            <div class="health-record-title">
+              <strong>{{ record.record_type }}</strong>
+            </div>
+
+            <small>
+              {{ record.original_filename }}
+            </small>
+
+            <small>
+              Uploaded:
+              {{ record.uploaded_at.strftime('%d %B %Y') }}
+            </small>
+
+            {% if record.description %}
+              <small>{{ record.description }}</small>
+            {% endif %}
+            <span class="encryption-badge">
+        🔐 Encrypted & Secure
+    </span>
+
+          </div>
+
+
+          <div class="health-record-actions">
+
+            <a
+              href="{{ url_for('view_health_record', record_id=record.id) }}"
+              target="_blank"
+            >
+              View
+            </a>
+
+            <form
+              method="POST"
+              action="{{ url_for('delete_health_record', record_id=record.id) }}"
+            >
+
+              <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+              >
+
+              <button type="submit">
+                Delete
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      {% endfor %}
+
+    {% else %}
+
+      <div class="no-health-records">
+        <p>No health records yet.</p>
+
+        <small>
+          Reports and ultrasound images you upload through
+          Care & Insights and Ultrasound will appear here automatically.
+        </small>
+      </div>
+
+    {% endif %}
+
+  </div>
+
+</section>
+  <!-- ACCOUNT NOTE -->
+  <section class="profile-note">
+
+    <div>
+
+      <span class="sa-section-label">YOUR ACCOUNT</span>
+
+      <h2>Private, simple and secure.</h2>
+
+      <p>
+        Use your Sishu Anagata account to access your personal care space
+        and the features available to you.
+      </p>
+
+    </div>
+
+
+    <a class="profile-home-btn" href="{{ url_for('home') }}">
+      Back to Home <span>→</span>
+    </a>
+
+  </section>
+
+</section>
+{% endblock %}

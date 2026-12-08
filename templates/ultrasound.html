@@ -1,0 +1,473 @@
+{% extends "base.html" %}
+
+{% block title %}Ultrasound Insights | Sishu Anagata{% endblock %}
+
+{% block content %}
+
+<main class="ultrasound-page">
+
+    <!-- HERO -->
+    <section class="ultrasound-hero">
+        <div class="hero-glow glow-one"></div>
+        <div class="hero-glow glow-two"></div>
+
+        <div class="hero-content">
+            <span class="minimal-kicker">COMPUTER VISION SCREENING</span>
+            <h1>
+                Ultrasound 
+                <span>Image Insights</span>
+            </h1>
+            <p>
+                Automated visual pattern observation of fetal ultrasound still images using a multimodal vision model.
+            </p>
+        </div>
+    </section>
+
+    <!-- CLINICAL NOTICE -->
+    <div class="care-clinical-banner" style="width: min(1100px, calc(100% - 32px)); margin: -20px auto 40px;">
+        <div class="banner-badge">Clinical Notice</div>
+        <p>This automated image tool provides educational pattern observations from single still frames. It is <strong>not</strong> an accredited medical device and cannot perform clinical diagnostic examinations, evaluate fetal viability, or rule out congenital conditions. Certified dynamic sonography by a licensed sonologist or obstetrician is required for diagnostic evaluation.</p>
+    </div>
+
+    <!-- UPLOAD IMAGE -->
+    <section class="analysis-section">
+        <div class="section-title-row">
+            <span>IMAGE INGESTION</span>
+        </div>
+
+        <div class="upload-panel">
+            <form
+                id="ultrasoundForm"
+                method="POST"
+                action="{{ url_for('ultrasound') }}"
+                enctype="multipart/form-data"
+            >
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <label
+                    class="upload-box"
+                    id="uploadBox"
+                    for="ultrasound_image"
+                    tabindex="0"
+                >
+                    <div class="upload-icon">
+                        ↥
+                    </div>
+
+                    <h2>
+                        Select Ultrasound Still Image
+                    </h2>
+
+                    <p>
+                        Click to browse or drag &amp; drop a 2D grayscale scan
+                    </p>
+
+                    <span class="file-types">
+                        JPG &bull; JPEG &bull; PNG (Standard 2D Still Images)
+                    </span>
+
+                    <input
+                        id="ultrasound_image"
+                        name="ultrasound_image"
+                        type="file"
+                        accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                    >
+                </label>
+
+                <div
+                    id="selectedFile"
+                    class="selected-file"
+                    aria-live="polite"
+                ></div>
+
+                <div
+                    id="previewContainer"
+                    class="preview-container"
+                    style="display:none;"
+                >
+                    <img
+                        id="imagePreview"
+                        src=""
+                        alt="Selected ultrasound scan preview"
+                    >
+                </div>
+
+                <button
+                    id="analyzeButton"
+                    class="analyze-button"
+                    type="submit"
+                >
+                    <span>
+                        Run Automated Vision Analysis
+                    </span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- HOW IT OPERATES -->
+    <section class="how-section">
+        <div class="section-title-row">
+            <span>METHODOLOGY OVERVIEW</span>
+        </div>
+
+        <div class="steps-grid">
+            <article class="step-card">
+                <div class="step-icon">
+                    1
+                </div>
+                <h3>
+                    Visual Feature Parsing
+                </h3>
+                <p>
+                    The multimodal vision model evaluates grayscale contrast patterns and identifies visible anatomical boundaries in the uploaded frame.
+                </p>
+            </article>
+
+            <article class="step-card">
+                <div class="step-icon">
+                    2
+                </div>
+                <h3>
+                    Landmark Detection
+                </h3>
+                <p>
+                    Identifies visible sonographic planes (such as axial, transverse, or sagittal) and apparent anatomical structures like ventricles or thalami.
+                </p>
+            </article>
+
+            <article class="step-card">
+                <div class="step-icon">
+                    3
+                </div>
+                <h3>
+                    Descriptive Observations
+                </h3>
+                <p>
+                    Presents observed features in standardized sonographic terminology paired with accessible educational explanations.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section
+        class="results-section"
+        id="results"
+    >
+        <div class="section-title-row">
+            <span>SCREENING OBSERVATIONS</span>
+        </div>
+
+        <!-- NO RESULT STATE -->
+        {% if not result %}
+        <div class="empty-result">
+            <div class="empty-result-icon">
+                ◎
+            </div>
+            <h2>
+                Your Visual Observations Will Appear Here
+            </h2>
+            <p>
+                Upload an ultrasound still scan above and click "Run Automated Vision Analysis".
+            </p>
+        </div>
+        {% endif %}
+
+        <!-- SUCCESS RESULT -->
+        {% if result and result.success %}
+            {% set data = result.data %}
+
+            <div class="results-header">
+                <div>
+                    <h2>
+                        Automated Vision Observations
+                    </h2>
+                    <p>
+                        Visual landmarks identified by the multimodal screening model in this frame.
+                    </p>
+                </div>
+
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    VISUAL ANALYSIS COMPLETE
+                </div>
+            </div>
+
+            <!-- UPLOADED IMAGE WITH PREVIEW -->
+            {% if image_data %}
+            <div class="image-result-card">
+                <div class="result-card-header">
+                    <div>
+                        <span class="small-label">
+                            ANALYZED FRAME
+                        </span>
+                        <h3>
+                            Processed Ultrasound Scan
+                        </h3>
+                    </div>
+                    <span class="image-status">
+                        STILL SCAN
+                    </span>
+                </div>
+
+                <div class="ultrasound-image-wrapper">
+                    <img
+                        class="ultrasound-result-image"
+                        src="{{ image_data }}"
+                        alt="Analyzed ultrasound scan"
+                    >
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- SCAN METRICS -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-content">
+                        <span>
+                            IMAGE CLARITY
+                        </span>
+                        <strong>
+                            {{ data.image_quality or "Not determined" }}
+                        </strong>
+                        <small>
+                            Estimated visual definition of acoustic boundaries in this frame.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-content">
+                        <span>
+                            ESTIMATED GESTATION
+                        </span>
+                        <strong>
+                            {{ data.gestational_age or "Not visible" }}
+                        </strong>
+                        <small>
+                            Visual approximation based on visible landmarks or report text.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-content">
+                        <span>
+                            FETAL ORIENTATION
+                        </span>
+                        <strong>
+                            {{ data.fetal_orientation or "Not visible" }}
+                        </strong>
+                        <small>
+                            Apparent fetal position (e.g. cephalic, breech, or transverse) relative to frame.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-content">
+                        <span>
+                            IMAGING SECTION
+                        </span>
+                        <strong>
+                            {{ data.imaging_plane or "Not visible" }}
+                        </strong>
+                        <small>
+                            Apparent sonographic plane (e.g. axial head, sagittal spine, or coronal view).
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISUAL OBSERVATION ASSESSMENT -->
+            <div class="assessment-card">
+                <div class="assessment-content">
+                    <span>
+                        AUTOMATED VISUAL PATTERN OBSERVATION
+                    </span>
+
+                    
+                {% set status = data.assessment_status %}
+
+                {% if status == "review" %}
+                    <h3>Potential Feature Requiring Clinical Review</h3>
+                    <p>
+                        The model identified a visual feature that may require
+                        further examination by a qualified clinician.
+                    </p>
+
+                {% elif status == "no_obvious_concern" %}
+                    <h3>No Obvious Concern Identified in This Frame</h3>
+                    <p>
+                        No obvious concern was identified in the visible image.
+                        This does not confirm that the fetus is healthy.
+                    </p>
+
+                {% else %}
+                    <h3>Unable to Assess</h3>
+                    <p>
+                        The available image or information was insufficient
+                        for a meaningful visual assessment.
+                    </p>
+                {% endif %}
+
+<small>
+    Algorithmic vision screening from a still frame.
+    Not a certified diagnostic examination.
+</small>
+
+                    <small>
+                        Algorithmic vision screening from a still frame &bull; Not a certified diagnostic examination.
+                    </small>
+                </div>
+            </div>
+
+            <!-- BABY'S MEASUREMENTS -->
+            <div class="result-box measurements-box">
+                <div class="result-box-title">
+                    <div>
+                        <span>
+                            BIOMETRIC ANNOTATIONS
+                        </span>
+                        <h3>
+                            Visual Biometric Estimations (Uncalibrated)
+                        </h3>
+                    </div>
+                </div>
+
+                {% if data.biometric_measurements %}
+                <div class="measurement-list">
+                    {% for item in data.biometric_measurements %}
+                    <div class="measurement-item">
+                        <span class="measurement-dot"></span>
+                        <div>
+                            {{ item }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="empty-text">
+                    No biometric measurements could be visually extracted from this still image.
+                </p>
+                {% endif %}
+
+                <p class="measurement-help">
+                    Note: Any numeric values shown above are visual estimations extracted from text overlays or pixel ratios in the still frame. They are uncalibrated and must not be used for clinical fetal growth assessment.
+                </p>
+            </div>
+
+            <!-- WHAT THE AI OBSERVED -->
+            <div class="observations-card">
+                <div class="result-box-title">
+                    <div>
+                        <span>
+                            ANATOMICAL STRUCTURES
+                        </span>
+                        <h3>
+                            Visible Anatomical Features
+                        </h3>
+                    </div>
+                </div>
+
+                {% if data.anatomical_structures %}
+                <div class="observed-section">
+                    <h4>
+                        Identified Anatomical Landmarks
+                    </h4>
+                    <div class="chips-container">
+                        {% for item in data.anatomical_structures %}
+                        <span class="anatomy-chip">
+                            {{ item }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data.observations %}
+                <div class="observed-section">
+                    <h4>
+                        Descriptive Observations
+                    </h4>
+                    <div class="observations-list">
+                        {% for item in data.observations %}
+                        <div class="observation-item">
+                            <p>
+                                {{ item }}
+                            </p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if not data.anatomical_structures and not data.observations %}
+                <p class="empty-observation">
+                    No additional anatomical structures or descriptive observations were identifiable from this image.
+                </p>
+                {% endif %}
+            </div>
+
+            <!-- CLINICAL DISCLAIMER -->
+            <div class="disclaimer-card">
+                <div>
+                    <strong>
+                        Clinical Care Requirement
+                    </strong>
+                    <p>
+                        Fetal ultrasound interpretation requires specialized sonographic training, dynamic probe manipulation, and medical context. Do not make any health or management decisions based on automated vision observations. Always share original images and official radiology reports with your obstetric healthcare provider.
+                    </p>
+                </div>
+            </div>
+
+        {% endif %}
+
+        <!-- ERROR STATE -->
+        {% if result and not result.success %}
+        <div class="error-card">
+            <div>
+                <span class="small-label">
+                    PROCESSING NOTE
+                </span>
+                <h2>
+                    Could Not Complete Visual Analysis
+                </h2>
+                <p>
+                    {{ result.error }}
+                </p>
+
+                {% if result.raw_output %}
+                <details>
+                    <summary>
+                        Technical inspection details
+                    </summary>
+                    <pre>{{ result.raw_output }}</pre>
+                </details>
+                {% endif %}
+
+                <a
+                    href="{{ url_for('ultrasound') }}"
+                    class="retry-button"
+                >
+                    Try Another Scan Image
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+<script
+    src="{{ url_for('static', filename='ultrasound.js', v='7') }}"
+></script>
+{% endblock %}

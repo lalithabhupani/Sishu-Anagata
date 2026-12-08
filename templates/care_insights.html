@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}Care & Insights | Sishu Anagata{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='care_insights.css') }}">
+
+<main class="care-page" id="carePage">
+
+    <!-- HERO -->
+    <section class="care-hero">
+        <div class="hero-copy">
+            <span class="minimal-kicker">DECISION SUPPORT TOOL</span>
+            <h1><span>Care</span> &amp; Insights</h1>
+            <p class="hero-subtitle">Automated report extraction (OCR) and federated deep learning pregnancy-risk screening.</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+            <div class="hero-circle circle-one"></div>
+            <div class="hero-circle circle-two"></div>
+            <div class="hero-heart">♥</div>
+            <div class="hero-mother">◡</div>
+            <div class="hero-flower flower-one">✦</div>
+            <div class="hero-flower flower-two">✦</div>
+        </div>
+    </section>
+
+    <!-- CLINICAL NOTICE -->
+    <div class="care-clinical-banner">
+        <div class="banner-badge">Clinical Notice</div>
+        <p>This module provides automated text extraction and statistical risk estimation. It is <strong>not</strong> a medical diagnosis. Extracted parameters must be verified against your physical report, and all findings must be evaluated by a licensed obstetrician or physician.</p>
+    </div>
+
+    <!-- STEP 1 -->
+    <section class="care-card" id="uploadSection">
+        <div class="step-label">STEP 01 &bull; REPORT INGESTION</div>
+        <h2>Upload Laboratory or Clinical Report</h2>
+        <p class="section-subtitle">
+            Upload your prenatal bloodwork, scan summary, or clinical vitals document. Optical Character Recognition (OCR) will extract readable text across 22 maternal and fetal parameters.
+        </p>
+
+        <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon">↥</div>
+            <h3>Select or Drop Report File</h3>
+            <p>Drag and drop your report here, or click to browse</p>
+            <span>Supports PDF, JPG, JPEG, PNG, TIFF (max 10 MB)</span>
+
+            <input
+                type="file"
+                id="reportFile"
+                accept=".pdf,.jpg,.jpeg,.png,.bmp,.tiff,.webp"
+                hidden
+            >
+
+            <button type="button" class="pink-btn" id="chooseFileBtn">
+                Choose Report File
+            </button>
+
+            <div class="selected-file hidden" id="selectedFile">
+                <span class="file-symbol">▣</span>
+                <span id="fileName">report.pdf</span>
+                <button type="button" id="removeFile" aria-label="Remove file">×</button>
+                <span class="file-ok">✓ Ready</span>
+            </div>
+
+            <button type="button" class="analyze-btn" id="extractButton" disabled>
+                Extract Report Parameters
+            </button>
+
+            <div class="status-text" id="uploadStatus"></div>
+        </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="care-card processing-card hidden" id="processingSection">
+        <div class="step-label">PROCESSING</div>
+        <h2>Extracting Report Data</h2>
+        <p class="section-subtitle">
+            Our OCR pipeline is parsing document text and locating physiological parameters.
+        </p>
+
+        <div class="processing-icon">▤</div>
+
+        <div class="progress-row">
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <strong id="progressPercent">0%</strong>
+        </div>
+
+        <div class="processing-list">
+            <div class="process-item" id="p1"><span>○</span> Uploading and encrypting report copy...</div>
+            <div class="process-item" id="p2"><span>○</span> Scanning document with OCR...</div>
+            <div class="process-item" id="p3"><span>○</span> Extracting 22 clinical parameters...</div>
+            <div class="process-item" id="p4"><span>○</span> Verifying against clinical reference intervals...</div>
+            <div class="process-item" id="p5"><span>○</span> Preparing parameter verification table...</div>
+        </div>
+    </section>
+
+    <!-- REVIEW EXTRACTED DATA -->
+    <section class="care-card hidden" id="reviewSection">
+        <div class="step-label">STEP 02 &bull; VALUE VERIFICATION</div>
+        <h2>Verify Extracted Parameters</h2>
+        <p class="section-subtitle">
+            OCR-extracted values are shown below. Carefully verify each measurement against your physical laboratory sheet, and complete any missing fields before evaluating model risk.
+        </p>
+
+        <div class="review-note">
+            <b>Verification Requirement:</b> OCR extraction depends on scan resolution and layout. Please inspect each field value. Empty fields must be provided manually to ensure model input integrity.
+        </div>
+
+        <div class="fields-grid" id="fieldsGrid"></div>
+
+        <button type="button" class="pink-btn large-btn" id="predictButton">
+            Evaluate Pregnancy Risk Screening
+        </button>
+        <div class="status-text" id="predictionStatus"></div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="care-card hidden" id="overviewSection">
+        <div class="section-title-row">
+            <div>
+                <div class="step-label">STEP 03 &bull; FEDERATED SCREENING OUTPUT</div>
+                <h2>Model Risk Screening Overview</h2>
+                <p class="section-subtitle">
+                    The federated deep learning model screens 22 maternal, clinical, and fetal parameters across four trained categories: <em>Healthy Early Pregnancy</em>, <em>High Risk</em>, <em>Hormonal Risk</em>, and <em>Miscarriage Risk</em>.
+                </p>
+            </div>
+        </div>
+
+        <div class="overview-layout">
+            <div class="risk-panel">
+                <div class="panel-title">Model Category Likelihood <span title="Calculated from model softmax output probabilities across 4 trained classes">ⓘ</span></div>
+                <div class="risk-bars" id="riskBars"></div>
+
+                <div class="legend">
+                    <span><i class="dot low"></i> Low (&lt;25%)</span>
+                    <span><i class="dot monitor"></i> Moderate (25–59%)</span>
+                    <span><i class="dot attention"></i> Elevated (&ge;60%)</span>
+                </div>
+            </div>
+
+            <div class="summary-panel">
+                <div class="panel-title">▤ &nbsp;Screening Summary</div>
+                <div id="reportSummary">
+                    Processing assessment...
+                </div>
+                <p class="muted" style="margin-top: 15px; font-size: 12px; line-height: 1.5;">
+                    Please discuss all findings, probabilities, and parameter deviations directly with your healthcare provider.
+                </p>
+            </div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card"><b id="parameterCount">22</b><span>Parameters Evaluated</span></div>
+            <div class="stat-card"><b id="areaCount">4</b><span>Model Risk Categories</span></div>
+            <div class="stat-card"><b>✓</b><span>Supportive Suggestions</span></div>
+        </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="care-card hidden" id="detailsSection">
+        <div class="step-label">STEP 04 &bull; PARAMETER AUDIT</div>
+        <h2>Extracted Parameters &amp; Clinical Reference Ranges</h2>
+        <p class="section-subtitle">
+            Individual maternal, fetal, and clinical parameters evaluated by the model, paired with standard clinical reference intervals for educational context.
+        </p>
+
+        <div class="table-tools">
+            <input type="search" id="parameterSearch" placeholder="⌕  Search parameter by name...">
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="maternal">Maternal</option>
+                <option value="fetal">Fetal</option>
+                <option value="clinical">Clinical</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Entered Value</th>
+                        <th>Unit</th>
+                        <th>Reference Range</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="care-card hidden" id="recommendationsSection">
+        <div class="step-label">STEP 05 &bull; SUPPORTIVE GUIDANCE</div>
+        <h2>Personalized Supportive Guidance</h2>
+        <p class="section-subtitle">
+            General lifestyle, hydration, and nutritional considerations based on your entered parameters.
+        </p>
+
+        <div class="recommendations-list" id="recommendationsList"></div>
+
+        <div class="medical-note">
+            These suggestions are supportive only and do not replace professional medical advice, diagnosis, or personalized treatment plans prescribed by your doctor.
+        </div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="care-card final-card hidden" id="finalSection">
+        <div class="step-label">STEP 06 &bull; SUMMARY REPORT</div>
+        <h2>Care &amp; Insights &mdash; Final Assessment Summary</h2>
+        <p class="section-subtitle">
+            Consolidated overview combining your verified parameters, model category screening, and lifestyle guidance.
+        </p>
+
+        <div class="overview-layout">
+            <div class="risk-panel">
+                <div class="panel-title">Model Category Likelihood</div>
+                <div class="risk-bars" id="finalRiskBars"></div>
+                <div class="legend">
+                    <span><i class="dot low"></i> Low (&lt;25%)</span>
+                    <span><i class="dot monitor"></i> Moderate (25–59%)</span>
+                    <span><i class="dot attention"></i> Elevated (&ge;60%)</span>
+                </div>
+            </div>
+
+            <div class="summary-panel">
+                <div class="panel-title">▤ &nbsp;Summary Overview</div>
+                <div id="finalSummary"></div>
+            </div>
+        </div>
+
+        <div class="final-grid">
+            <div class="final-box">
+                <h3>💡 Parameter Observations</h3>
+                <ul id="observationsList"></ul>
+            </div>
+            <div class="final-box">
+                <h3>💡 General Recommendations</h3>
+                <ul id="quickRecommendations"></ul>
+            </div>
+        </div>
+
+        <div class="final-actions">
+            <button type="button" class="outline-btn" id="viewDetailsBtn">
+                ☷ &nbsp; Inspect Detailed Parameters
+            </button>
+            <button type="button" class="pink-btn" id="downloadSummaryBtn">
+                ↓ &nbsp; Download Assessment Summary
+            </button>
+        </div>
+
+        <details class="ocr-details">
+            <summary>View Raw OCR Extracted Text</summary>
+            <pre id="ocrText"></pre>
+        </details>
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='care_insights.js') }}" defer></script>
+{% endblock %}

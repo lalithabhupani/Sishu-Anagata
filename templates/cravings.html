@@ -1,0 +1,1165 @@
+{% extends "base.html" %}
+
+{% block title %}
+Cravings & Nutrition | Sishu Anagata
+{% endblock %}
+
+{% block body_class %}
+cravings-page
+{% endblock %}
+
+{% block content %}
+
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<main class="cravings-main">
+
+    <!-- ================= HERO ================= -->
+    <section class="cravings-hero">
+
+        <div class="hero-text">
+
+            <p class="hero-eyebrow">
+                SISHU ANAGATA
+            </p>
+
+            <h1>
+                Cravings & Nutrition
+            </h1>
+
+            <p class="hero-subtitle">
+                Evidence-informed nutritional guidance and practical alternatives to satisfy common pregnancy cravings.
+            </p>
+
+        </div>
+
+        <div class="hero-note">
+
+            <strong>
+                Cravings are a natural aspect of pregnancy.
+            </strong>
+
+            <span>
+                Explore satisfying, nutrient-dense swaps tailored to your trimester and self-selected focus.
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TABS ================= -->
+
+    <nav class="cravings-tabs" aria-label="Cravings sections">
+
+        <button
+            type="button"
+            class="craving-tab active"
+            data-target="recommendationsSection">
+
+            My Recommendations
+
+        </button>
+
+        <button
+            type="button"
+            class="craving-tab"
+            data-target="exploreSection">
+
+            Explore Cravings
+
+        </button>
+
+        <button
+            type="button"
+            class="craving-tab"
+            data-target="nutritionTipsSection">
+
+            Nutrition Tips
+
+        </button>
+
+        <button
+            type="button"
+            class="craving-tab"
+            data-target="foodPlanSection">
+
+            My Food Plan
+
+        </button>
+
+        <button
+            type="button"
+            class="craving-tab"
+            data-target="importantNotesSection">
+
+            Important Notes
+
+        </button>
+
+    </nav>
+
+
+    <!-- =====================================================
+         PERSONALIZED NUTRITION RECOMMENDATIONS
+         ===================================================== -->
+
+    <section
+        id="recommendationsSection"
+        class="cravings-section recommendation-section">
+
+        <div class="section-heading-row">
+
+            <div>
+
+                <p class="section-label">
+                    PERSONALIZED GUIDANCE
+                </p>
+
+                <h2>
+                    Personalized Nutrition Recommendations
+                </h2>
+
+                <p class="section-description">
+                    Recommendations are rule-based guidance generated from your self-selected gestational stage, nutritional focus, and dietary preference.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="secondary-button"
+                id="openCustomizeBtn">
+
+                Update My Details
+
+            </button>
+
+        </div>
+
+
+        <!-- USER DETAILS -->
+
+        <div class="details-summary">
+
+            <div class="detail-item">
+
+                <span>
+                    Pregnancy Stage
+                </span>
+
+                <strong id="summaryTrimester">
+                    Not selected
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>
+                    Nutrition Focus
+                </span>
+
+                <strong id="summaryFocus">
+                    General Nutrition
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>
+                    Dietary Preference
+                </span>
+
+                <strong id="summaryPreference">
+                    No preference
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- PERSONALIZED RECOMMENDATION CARDS -->
+        <div class="recommendation-grid">
+
+            <button type="button"
+                    class="recommendation-card condition-card"
+                    data-recommendation="stage"
+                    aria-label="Open pregnancy stage guidance">
+                <span class="recommendation-number">01</span>
+                <h3 id="stageCardTitle">For Your Stage</h3>
+                <p id="stageRecommendation">
+                    Your pregnancy-stage recommendation will appear here.
+                </p>
+                <span class="recommendation-action">Tap to explore →</span>
+            </button>
+
+            <button type="button"
+                    class="recommendation-card alternative-card"
+                    data-recommendation="eat"
+                    aria-label="Open what to eat guidance">
+                <span class="recommendation-number">02</span>
+                <h3 id="focusCardTitle">Nutrition Focus</h3>
+                <p id="focusRecommendation">
+                    Your selected nutrition focus will appear here.
+                </p>
+                <span class="recommendation-action">Tap to explore →</span>
+            </button>
+
+            <button type="button"
+                    class="recommendation-card mindful-card"
+                    data-recommendation="choices"
+                    aria-label="Open food choices guidance">
+                <span class="recommendation-number">03</span>
+                <h3 id="dietCardTitle">Dietary Preference</h3>
+                <p id="dietRecommendation">
+                    Your dietary preference recommendation will appear here.
+                </p>
+                <span class="recommendation-action">Tap to explore →</span>
+            </button>
+
+            <button type="button"
+                    class="recommendation-card nutrient-card"
+                    data-recommendation="meal"
+                    aria-label="Open easy meal idea">
+                <span class="recommendation-number">04</span>
+                <h3 id="nutrientCardTitle">Key Nutrients</h3>
+                <p id="nutrientRecommendation">
+                    Your key nutrient suggestions will appear here.
+                </p>
+                <span class="recommendation-action">Tap to explore →</span>
+            </button>
+
+            <button type="button"
+                    class="recommendation-card hydration-card"
+                    data-recommendation="reminder"
+                    aria-label="Open daily reminder and nutrition streak">
+                <span class="recommendation-number">05</span>
+                <h3 id="mealCardTitle">Daily Guidance</h3>
+                <p id="dailyRecommendation">
+                    Your daily nutrition guidance will appear here.
+                </p>
+                <span class="recommendation-action">Reminder & Streak →</span>
+            </button>
+
+        </div>
+
+
+        <!-- PERSONALIZED SUGGESTIONS -->
+
+        <div class="personalized-list-card">
+
+            <div class="personalized-list-heading">
+
+                <div>
+
+                    <p class="mini-label">
+                        YOUR DETAILS
+                    </p>
+
+                    <h3>
+                        Your Personalized Suggestions
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <ul id="personalizedRecommendations">
+
+                <li>
+                    Enter your details to receive personalized
+                    nutrition suggestions.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CUSTOMIZE DETAILS MODAL
+         ===================================================== -->
+
+    <div
+        class="craving-modal"
+        id="customizeModal"
+        aria-hidden="true">
+
+        <div
+            class="modal-overlay"
+            id="modalOverlay">
+        </div>
+
+
+        <div
+            class="modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="customizeTitle">
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeCustomizeBtn"
+                aria-label="Close">
+
+                ×
+
+            </button>
+
+
+            <p class="section-label">
+                PERSONALIZE
+            </p>
+
+            <h2 id="customizeTitle">
+                Update My Details
+            </h2>
+
+            <p class="modal-description">
+                These details are used to provide personalized
+                nutrition suggestions.
+            </p>
+
+
+            <div class="form-group">
+
+                <label for="pregnancyWeek">
+                    Pregnancy Week
+                </label>
+
+                <input
+                    type="number"
+                    id="pregnancyWeek"
+                    min="1"
+                    max="42"
+                    placeholder="Example: 18">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="nutritionFocus">
+                    Nutrition Focus
+                </label>
+
+                <select id="nutritionFocus">
+
+                    <option value="General">
+                        General Nutrition
+                    </option>
+
+                    <option value="Iron">
+                        Iron
+                    </option>
+
+                    <option value="Calcium">
+                        Calcium
+                    </option>
+
+                    <option value="Protein">
+                        Protein
+                    </option>
+
+                    <option value="Energy">
+                        Energy
+                    </option>
+
+                    <option value="Hydration">
+                        Hydration
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="dietPreference">
+                    Dietary Preference
+                </label>
+
+                <select id="dietPreference">
+
+                    <option value="No Preference">
+                        No Preference
+                    </option>
+
+                    <option value="Vegetarian">
+                        Vegetarian
+                    </option>
+
+                    <option value="Non-Vegetarian">
+                        Non-Vegetarian
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelCustomizeBtn">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="saveCustomizeBtn">
+
+                    Save Details
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         INTERACTIVE NUTRITION CARD MODAL
+         ===================================================== -->
+
+    <div class="craving-modal" id="recommendationModal" aria-hidden="true">
+        <div class="modal-overlay" id="recommendationModalOverlay"></div>
+
+        <div class="modal-card recommendation-modal-card"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="recommendationModalTitle">
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeRecommendationModal"
+                    aria-label="Close">
+                ×
+            </button>
+
+            <p class="section-label">PERSONALIZED GUIDANCE</p>
+            <h2 id="recommendationModalTitle">Your Guidance</h2>
+            <p class="modal-description" id="recommendationModalDescription">
+                Personalized information based on your current details.
+            </p>
+
+            <div id="recommendationModalBody" class="recommendation-modal-body"></div>
+
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         EXPLORE CRAVINGS
+         ===================================================== -->
+
+    <section
+        id="exploreSection"
+        class="cravings-section explore-section collapsed-section">
+
+        <div class="section-heading-row">
+
+            <div>
+
+                <p class="section-label">
+                    EXPLORE
+                </p>
+
+                <h2>
+                    Explore Common Pregnancy Cravings
+                </h2>
+
+                <p class="section-description">
+                    Click on a craving to flip the card and see a
+                    pregnancy-friendly suggestion.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="toggle-section-button"
+                id="toggleExploreBtn">
+
+                <span>
+                    Explore
+                </span>
+
+                <span class="toggle-arrow">
+                    ↓
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="explore-content"
+            id="exploreContent"
+            hidden>
+
+            <div class="explore-controls">
+
+                <input
+                    type="search"
+                    id="cravingSearch"
+                    placeholder="Search a craving..."
+                    aria-label="Search cravings">
+
+
+                <div class="craving-filters">
+
+                    <button
+                        type="button"
+                        class="filter-button active"
+                        data-filter="All">
+                        All
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="Sweet">
+                        Sweet
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="Salty">
+                        Salty
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="Spicy">
+                        Spicy
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="Sour">
+                        Sour
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="Crunchy">
+                        Crunchy
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="Dairy">
+                        Dairy
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="Fruits & Veggies">
+                        Fruits & Veggies
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="Other">
+                        Other
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="flip-card-grid"
+                id="cravingCardsGrid">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         MY FOOD PLAN
+         ===================================================== -->
+
+    <!-- =====================================================
+     MY FOOD PLAN
+     ===================================================== -->
+
+<section
+    id="foodPlanSection"
+    class="cravings-section collapsible-section">
+
+    <div class="section-heading-row">
+
+        <div>
+
+            <p class="section-label">
+                MY PLAN
+            </p>
+
+            <h2>
+                My Weekly Food Plan
+            </h2>
+
+            <p class="section-description">
+                Generate a personalized 7-day meal plan based on
+                your pregnancy week, nutrition focus and dietary preference.
+            </p>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="toggle-section-button"
+            id="toggleFoodPlanBtn">
+
+            <span>
+                View Plan
+            </span>
+
+            <span class="toggle-arrow">
+                ↓
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <div
+        class="food-plan-content"
+        id="foodPlanContent"
+        hidden>
+
+
+        <!-- WEEKLY PLAN HEADER -->
+
+        <div class="food-plan-header">
+
+            <div>
+
+                <h3>
+                    Weekly Meal Plan
+                </h3>
+
+                <p id="foodPlanStatus">
+                    Generate a new 7-day plan using your current preferences.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="primary-button"
+                id="generateFoodPlanBtn">
+
+                Generate Weekly Plan
+
+            </button>
+
+        </div>
+
+
+        <!-- DAYS -->
+
+        <div class="weekly-day-selector">
+
+            <button
+                type="button"
+                class="week-day active"
+                data-day="monday">
+                Monday
+            </button>
+
+            <button
+                type="button"
+                class="week-day"
+                data-day="tuesday">
+                Tuesday
+            </button>
+
+            <button
+                type="button"
+                class="week-day"
+                data-day="wednesday">
+                Wednesday
+            </button>
+
+            <button
+                type="button"
+                class="week-day"
+                data-day="thursday">
+                Thursday
+            </button>
+
+            <button
+                type="button"
+                class="week-day"
+                data-day="friday">
+                Friday
+            </button>
+
+            <button
+                type="button"
+                class="week-day"
+                data-day="saturday">
+                Saturday
+            </button>
+
+            <button
+                type="button"
+                class="week-day"
+                data-day="sunday">
+                Sunday
+            </button>
+
+        </div>
+
+
+        <!-- SELECTED DAY -->
+
+        <div class="selected-day-heading">
+
+            <div>
+
+                <p class="mini-label">
+                    DAILY PLAN
+                </p>
+
+                <h3 id="selectedDayTitle">
+                    Monday
+                </h3>
+
+                <p id="selectedDayDescription">
+                    Your meal suggestions for Monday.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MEALS -->
+
+        <div class="meal-grid weekly-meal-grid">
+
+
+            <article class="meal-card">
+
+                <span class="meal-time">
+                    BREAKFAST
+                </span>
+
+                <h3 id="breakfastMeal">
+                    Generate a plan
+                </h3>
+
+            </article>
+
+
+            <article class="meal-card">
+
+                <span class="meal-time">
+                    MID-MORNING
+                </span>
+
+                <h3 id="midMorningMeal">
+                    Generate a plan
+                </h3>
+
+            </article>
+
+
+            <article class="meal-card">
+
+                <span class="meal-time">
+                    LUNCH
+                </span>
+
+                <h3 id="lunchMeal">
+                    Generate a plan
+                </h3>
+
+            </article>
+
+
+            <article class="meal-card">
+
+                <span class="meal-time">
+                    EVENING SNACK
+                </span>
+
+                <h3 id="eveningMeal">
+                    Generate a plan
+                </h3>
+
+            </article>
+
+
+            <article class="meal-card">
+
+                <span class="meal-time">
+                    DINNER
+                </span>
+
+                <h3 id="dinnerMeal">
+                    Generate a plan
+                </h3>
+
+            </article>
+
+
+        </div>
+
+
+        <!-- PREVIOUS PLANS -->
+
+        <div class="previous-plans-section">
+
+            <div class="food-plan-header">
+
+                <div>
+
+                    <h3>
+                        Previous Plans
+                    </h3>
+
+                    <p>
+                        Your previously generated weekly meal plans.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="previousPlansList"
+                class="previous-plans-list">
+
+                <p class="previous-plan-empty">
+                    No previous plans yet.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+    <!-- =====================================================
+         NUTRITION TIPS
+         ===================================================== -->
+
+    <section
+        id="nutritionTipsSection"
+        class="cravings-section collapsible-section">
+
+        <div class="section-heading-row">
+
+            <div>
+
+                <p class="section-label">
+                    GUIDANCE
+                </p>
+
+                <h2>
+                    Nutrition Tips
+                </h2>
+
+                <p class="section-description">
+                    Simple reminders for maintaining balanced nutrition.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="toggle-section-button"
+                id="toggleTipsBtn">
+
+                <span>
+                    Show Tips
+                </span>
+
+                <span class="toggle-arrow">
+                    ↓
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="tips-content"
+            id="tipsContent"
+            hidden>
+
+            <div class="tips-grid">
+
+                <article class="tip-card">
+
+                    <h3>
+                        Balanced Meals
+                    </h3>
+
+                    <p>
+                        Include a variety of food groups across your meals.
+                    </p>
+
+                </article>
+
+
+                <article class="tip-card">
+
+                    <h3>
+                        Protein
+                    </h3>
+
+                    <p>
+                        Include suitable protein-rich foods regularly.
+                    </p>
+
+                </article>
+
+
+                <article class="tip-card">
+
+                    <h3>
+                        Fruits & Vegetables
+                    </h3>
+
+                    <p>
+                        Add a variety of fruits and vegetables to your meals.
+                    </p>
+
+                </article>
+
+
+                <article class="tip-card">
+
+                    <h3>
+                        Hydration
+                    </h3>
+
+                    <p>
+                        Keep water available and drink regularly throughout
+                        the day.
+                    </p>
+
+                </article>
+
+
+                <article class="tip-card">
+
+                    <h3>
+                        Small Meals
+                    </h3>
+
+                    <p>
+                        Smaller, regular meals may be easier to manage
+                        for some people.
+                    </p>
+
+                </article>
+
+
+                <article class="tip-card">
+
+                    <h3>
+                        Listen to Your Body
+                    </h3>
+
+                    <p>
+                        Notice hunger, fullness and foods that make you
+                        uncomfortable.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         IMPORTANT NOTES
+         ===================================================== -->
+
+    <section
+        id="importantNotesSection"
+        class="cravings-section collapsible-section important-section">
+
+        <div class="section-heading-row">
+
+            <div>
+
+                <p class="section-label">
+                    IMPORTANT
+                </p>
+
+                <h2>
+                    Important Notes
+                </h2>
+
+                <p class="section-description">
+                    Important reminders about cravings and pregnancy nutrition.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="toggle-section-button"
+                id="toggleNotesBtn">
+
+                <span>
+                    Show Notes
+                </span>
+
+                <span class="toggle-arrow">
+                    ↓
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="notes-content"
+            id="notesContent"
+            hidden>
+
+            <div class="important-notes">
+
+                <div class="note-item">
+
+                    <h3>
+                        Non-food cravings
+                    </h3>
+
+                    <p>
+                        Do not eat non-food items such as dirt, chalk,
+                        soap or toothpaste. Persistent non-food cravings
+                        should be discussed with a healthcare professional.
+                    </p>
+
+                </div>
+
+
+                <div class="note-item">
+
+                    <h3>
+                        Individual needs differ
+                    </h3>
+
+                    <p>
+                        Nutrition needs can vary depending on health,
+                        pregnancy stage, dietary pattern and advice from
+                        your healthcare professional.
+                    </p>
+
+                </div>
+
+
+                <div class="note-item">
+
+                    <h3>
+                        Health conditions
+                    </h3>
+
+                    <p>
+                        If you have a medical condition or specific dietary
+                        restrictions, follow the advice provided by your
+                        healthcare professional.
+                    </p>
+
+                </div>
+
+
+                <div class="note-item">
+
+                    <h3>
+                        General guidance
+                    </h3>
+
+                    <p>
+                        The recommendations on this page are general
+                        educational guidance and are not a substitute
+                        for professional medical advice.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DISCLAIMER ================= -->
+
+    <div class="cravings-disclaimer">
+
+        <strong>
+            Clinical Dietary Notice:
+        </strong>
+
+        This module provides general educational nutrition guidance based on standard gestational dietary principles. It does not replace individualized clinical dietary care. Individuals with gestational diabetes, preeclampsia, kidney disease, severe allergies, or hyperemesis gravidarum must consult their obstetrician or registered prenatal dietitian before modifying their nutrition.
+
+    </div>
+
+</main>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', filename='cravings.js') }}?v=8"
+    defer>
+</script>
+
+{% endblock %}
