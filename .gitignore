@@ -1,24 +1,33 @@
-# Secrets
-.env
 
-# Database
-*.db
-*.sqlite
-*.sqlite3
-
-# Python
+# Python environment
+venv/
+.venv/
+env/
 __pycache__/
 *.py[cod]
-.venv/
-venv/
 
-# IDE
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Flask instance and database
+instance/
+*.db
+*.sqlite3
+
+# Model cache and temporary files
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# IDE files
 .vscode/
 .idea/
 
-
-*.pyc
-.env
-instance/
-*.enc
+# OS files
 .DS_Store
+Thumbs.db
+
+# Logs
+*.log
